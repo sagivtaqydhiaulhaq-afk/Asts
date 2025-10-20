@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabel Kelayakan Memilih</title>
+    <style>
+        /* CSS Sederhana untuk Tampilan */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        form {
+            margin-bottom: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        label {
+            font-weight: bold;
+        }
+        input, select, button {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 100%;
+            box-sizing: border-box; /* Agar padding tidak menambah lebar */
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+            grid-column: span 2; /* Agar tombol mengisi 2 kolom */
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        .layak {
+            background-color: #d4edda;
+            color: #155724;
+            font-weight: bold;
+        }
+        .tidak-layak {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Input Data Kelayakan Memilih</h2>
+
+    <form id="dataForm">
+        <div>
+            <label for="nama">Nama:</label>
+            <input type="text" id="nama" required>
+        </div>
+        <div>
+            <label for="umur">Umur:</label>
+            <input type="number" id="umur" min="1" required>
+        </div>
+        <div style="grid-column: span 2;">
+            <label for="status">Status Pernikahan:</label>
+            <select id="status" required>
+                <option value="">Pilih Status</option>
+                <option value="Menikah">Menikah</option>
+                <option value="Belum Menikah">Belum Menikah</option>
+            </select>
+        </div>
+        <button type="submit">Tambahkan Data</button>
+    </form>
+
+    <hr>
+
+    <h2>Tabel Hasil Kelayakan</h2>
+
+    <table id="kelayakanTable">
+        <thead>
+            <tr>
+                <th>Nama</th>
+                <th>Umur</th>
+                <th>Status</th>
+                <th>Kelayakan Memilih</th>
+            </tr>
+        </thead>
+        <tbody>
+            </tbody>
+    </table>
+</div>
+
+<script>
+    // JavaScript Code
+    document.getElementById('dataForm').addEventListener('submit', function(event) {
+        // Mencegah form dari pengiriman default
+        event.preventDefault();
+
+        // 1. Ambil nilai input
+        const nama = document.getElementById('nama').value;
+        const umur = parseInt(document.getElementById('umur').value);
+        const status = document.getElementById('status').value;
+
+        // 2. Tentukan kelayakan memilih
+        // Asumsi aturan kelayakan:
+        // Layak jika: Umur >= 17 TAHUN ATAU Status = "Menikah"
+        let kelayakan = "TIDAK LAYAK";
+        let kelasCSS = "tidak-layak";
+
+        if (umur >= 17 || status === "Menikah") {
+            kelayakan = "LAYAK";
+            kelasCSS = "layak";
+        }
+
+        // 3. Tambahkan baris baru ke tabel
+        const tableBody = document.querySelector('#kelayakanTable tbody');
+        const newRow = tableBody.insertRow(); // Membuat elemen <tr> baru
+
+        // Tambahkan sel (kolom)
+        // Kolom Nama
+        let cellNama = newRow.insertCell();
+        cellNama.textContent = nama;
+
+        // Kolom Umur
+        let cellUmur = newRow.insertCell();
+        cellUmur.textContent = umur;
+
+        // Kolom Status
+        let cellStatus = newRow.insertCell();
+        cellStatus.textContent = status;
+
+        // Kolom Kelayakan
+        let cellKelayakan = newRow.insertCell();
+        cellKelayakan.textContent = kelayakan;
+        cellKelayakan.classList.add(kelasCSS); // Tambahkan kelas CSS untuk pewarnaan
+
+        // 4. Kosongkan formulir setelah data ditambahkan
+        document.getElementById('dataForm').reset();
+    });
+</script>
+
+</body>
+</html>
